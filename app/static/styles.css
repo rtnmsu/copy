@@ -8,17 +8,16 @@ html,
 body {
   width: 100vw;
   height: 100vh;
-  overflow: hidden;
+  overflow: auto; /* Allow scrolling if screen is smaller than the 9x12 canvas */
   font-family: "Inter", sans-serif;
   position: relative;
   background: #f8fafc;
   color: #1e293b;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Subtle dot grid background for the canvas */
+/* Subtle dot grid background */
 .canvas-bg {
   background-color: #f8fafc;
   background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -166,35 +165,30 @@ body {
 
 /* VISUAL DIVIDER LINE BELOW TOOLBAR */
 .canvas-divider-line {
-  position: fixed;
-  top: 155px;
-  left: 0;
-  right: 0;
+  width: 100%;
   height: 1px;
   background: #cbd5e1;
-  z-index: 15;
+  margin-bottom: 24px;
 }
 
-/* SMALLER CANVAS CONTAINER - Centered & Boxed */
+/* 9x12 INCH CANVAS CONTAINER (864px x 1152px) */
 .canvas-wrapper {
-  position: absolute;
-  top: 175px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 85vw;
-  max-width: 1000px;
-  height: calc(100vh - 200px);
-  background: white;
-  border: 1px solid #cbd5e1;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 150px;
+  margin-bottom: 50px;
+  padding: 0 16px;
   z-index: 10;
 }
 
 #drawing-canvas {
-  width: 100%;
-  height: 100%;
+  width: 864px;
+  height: 1152px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
   display: block;
   cursor: crosshair;
   touch-action: none;
