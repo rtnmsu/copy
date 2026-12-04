@@ -182,9 +182,9 @@ body {
   z-index: 10;
 }
 
-/* 16x9 INCH CANVAS (1536px x 864px) */
+/* 20x9 INCH CANVAS (1920px x 864px) */
 #drawing-canvas {
-  width: 1536px;
+  width: 1920px;
   height: 864px;
   background: white;
   border: 1px solid #cbd5e1;
