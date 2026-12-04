@@ -155,10 +155,10 @@
         dropdownBanner.classList.toggle("collapsed");
       });
 
-      // Initialize High-DPI 9x12 Inch Canvas Dimensions (96 DPI -> 864 x 1152 pixels)
+// Initialize High-DPI 12x12 Inch Canvas Dimensions (96 DPI -> 1152 x 1152 pixels)
       function initCanvasSize() {
         const dpr = window.devicePixelRatio || 1;
-        const cssWidth = 864;   // 9 inches * 96 DPI
+        const cssWidth = 1152;  // 12 inches * 96 DPI
         const cssHeight = 1152; // 12 inches * 96 DPI
 
         canvas.style.width = cssWidth + "px";
