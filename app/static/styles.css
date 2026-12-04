@@ -163,12 +163,13 @@ body {
   box-shadow: 0 20px 35px rgba(15, 23, 42, 0.15);
 }
 
-/* VISUAL DIVIDER LINE BELOW TOOLBAR */
+/* VISUAL DIVIDER LINE BELOW TOOLBAR - Made thicker and higher contrast */
 .canvas-divider-line {
   width: 100%;
-  height: 1px;
-  background: #cbd5e1;
+  height: 3px;
+  background: #64748b;
   margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 /* 9x12 INCH CANVAS CONTAINER (864px x 1152px) */
