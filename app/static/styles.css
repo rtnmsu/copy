@@ -182,8 +182,9 @@ body {
   z-index: 10;
 }
 
+/* 12x12 INCH CANVAS (1152px x 1152px) */
 #drawing-canvas {
-  width: 864px;
+  width: 1152px;
   height: 1152px;
   background: white;
   border: 1px solid #cbd5e1;
