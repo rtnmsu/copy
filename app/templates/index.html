@@ -94,8 +94,11 @@
       </div>
     </div>
 
-    <!-- Canvas -->
-    <canvas id="drawing-canvas"></canvas>
+    <!-- Centered Smaller Canvas Container with Divider Line Above -->
+    <div class="canvas-wrapper">
+      <div class="canvas-divider-line"></div>
+      <canvas id="drawing-canvas"></canvas>
+    </div>
 
     <!-- Confirmation Modal -->
     <div id="clear-modal" class="modal-overlay">
@@ -152,14 +155,14 @@
         dropdownBanner.classList.toggle("collapsed");
       });
 
-      // High-DPI Canvas Resizing matching window dimensions exactly
+      // High-DPI Canvas Resizing for the smaller boxed canvas
       function resizeCanvas() {
         const dpr = window.devicePixelRatio || 1;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const displayWidth = canvas.clientWidth;
+        const displayHeight = canvas.clientHeight;
 
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+        canvas.width = displayWidth * dpr;
+        canvas.height = displayHeight * dpr;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         redrawBoard();
@@ -238,8 +241,8 @@
 
       // Render Segment or Shape
       function drawSegmentOrShape(segment) {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
 
         ctx.save();
         ctx.lineWidth = segment.width;
@@ -287,7 +290,7 @@
       }
 
       function redrawBoard() {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
         history.forEach(drawSegmentOrShape);
       }
 
