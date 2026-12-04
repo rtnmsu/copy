@@ -1,59 +1,3 @@
-body {
-  font-family: "Inter", sans-serif;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Subtle dot grid background */
-.canvas-bg {
-  background-color: #f8fafc;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Custom range slider styling */
-input[type="range"] {
-  -webkit-appearance: none;
-  background: transparent;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  height: 18px;
-  width: 18px;
-  border-radius: 50%;
-  background: #3b82f6;
-  cursor: pointer;
-  margin-top: -6px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s ease;
-}
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-input[type="range"]::-webkit-slider-runnable-track {
-  width: 100%;
-  height: 6px;
-  cursor: pointer;
-  background: #e2e8f0;
-  border-radius: 999px;
-}
-
-/* Custom color input styling */
-input[type="color"] {
-  -webkit-appearance: none;
-  border: none;
-  padding: 0;
-}
-input[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-input[type="color"]::-webkit-color-swatch {
-  border: none;
-  border-radius: 50%;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -62,37 +6,33 @@ input[type="color"]::-webkit-color-swatch {
 
 html,
 body {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   font-family: "Inter", sans-serif;
-}
-
-body {
   position: relative;
   background: #f8fafc;
   color: #1e293b;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-button {
-  font-family: inherit;
-  border: none;
-  cursor: pointer;
+/* Subtle dot grid background for the canvas */
+.canvas-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 3px;
-}
-
-/* DRAWING CANVAS */
+/* DRAWING CANVAS - Full edge-to-edge coverage */
 #drawing-canvas {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   display: block;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   cursor: crosshair;
   touch-action: none;
@@ -192,6 +132,7 @@ input:focus-visible {
   font-weight: 600;
   color: #334155;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .menu-toggle-btn:hover {
@@ -204,21 +145,21 @@ input:focus-visible {
   position: fixed;
   top: 80px;
   left: 50%;
-  transform: translateX(-50%) translateY(-20px);
+  transform: translateX(-50%) translateY(0);
   z-index: 25;
   width: 95%;
   max-width: 720px;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dropdown-banner.open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-  pointer-events: auto;
+.dropdown-banner.collapsed {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-20px);
+  pointer-events: none;
 }
 
 .toolbar {
@@ -257,6 +198,7 @@ input:focus-visible {
   border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -387,6 +329,7 @@ input:focus-visible {
   background: transparent;
   border-radius: 10px;
   font-size: 14px;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -465,6 +408,7 @@ input:focus-visible {
   border-radius: 12px;
   font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .cancel-btn {
