@@ -10,7 +10,7 @@
   </head>
   <body class="canvas-bg">
 
-    <!-- Header -->
+    <!-- Top Navigation & Dropdown Banner Header -->
     <header class="header">
       <div class="brand-card">
         <div class="brand-icon">
@@ -25,21 +25,15 @@
         </div>
       </div>
 
-      <div class="users-card">
-        <div class="active-users">
-          <div class="avatar-group">
-            <div class="avatar avatar-green"><i class="fa-solid fa-user"></i></div>
-          </div>
-          <span class="online-count">Live Session</span>
-        </div>
+      <div class="header-right-group">
+        <button id="menu-toggle-btn" class="menu-toggle-btn" title="Toggle Tools Menu">
+          <i class="fa-solid fa-sliders"></i> <span class="menu-text">Tools Menu</span>
+        </button>
       </div>
     </header>
 
-    <!-- Canvas -->
-    <canvas id="drawing-canvas"></canvas>
-
-    <!-- Floating Toolbar -->
-    <div class="toolbar-container">
+    <!-- Top Dropdown Banner Toolbar Container -->
+    <div id="dropdown-banner" class="dropdown-banner open">
       <div class="toolbar">
         
         <!-- Drawing Tools -->
@@ -100,6 +94,9 @@
       </div>
     </div>
 
+    <!-- Canvas -->
+    <canvas id="drawing-canvas"></canvas>
+
     <!-- Confirmation Modal -->
     <div id="clear-modal" class="modal-overlay">
       <div class="modal">
@@ -138,6 +135,8 @@
       const toast = document.getElementById("toast");
       const toastMessage = document.getElementById("toast-message");
       const toastIcon = document.getElementById("toast-icon");
+      const menuToggleBtn = document.getElementById("menu-toggle-btn");
+      const dropdownBanner = document.getElementById("dropdown-banner");
 
       let currentTool = "pen";
       let currentColor = "#0f172a";
@@ -147,6 +146,11 @@
       let drawing = false;
       let startPoint = null;
       let lastPoint = null;
+
+      // Toggle Dropdown Banner Menu
+      menuToggleBtn.addEventListener("click", () => {
+        dropdownBanner.classList.toggle("open");
+      });
 
       // High-DPI Canvas Resizing
       function resizeCanvas() {
@@ -161,10 +165,12 @@
         redrawBoard();
       }
 
+      // FIXED: Precise mouse positioning relative to bounding rect (fixes offset/inaccuracy)
       function getPoint(event) {
+        const rect = canvas.getBoundingClientRect();
         return {
-          x: Math.max(0, Math.min(1, event.clientX / window.innerWidth)),
-          y: Math.max(0, Math.min(1, event.clientY / window.innerHeight))
+          x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
         };
       }
 
@@ -175,8 +181,9 @@
         const imgData = ctx.getImageData(0, 0, width, height);
         const data = imgData.data;
 
-        const px = Math.floor(startX * window.innerWidth);
-        const py = Math.floor(startY * window.innerHeight);
+        const rect = canvas.getBoundingClientRect();
+        const px = Math.floor(startX * rect.width);
+        const py = Math.floor(startY * rect.height);
         const dpr = window.devicePixelRatio || 1;
         const scaledX = Math.floor(px * dpr);
         const scaledY = Math.floor(py * dpr);
@@ -231,8 +238,8 @@
 
       // Render Segment or Shape
       function drawSegmentOrShape(segment) {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
 
         ctx.save();
         ctx.lineWidth = segment.width;
@@ -280,7 +287,7 @@
       }
 
       function redrawBoard() {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
         history.forEach(drawSegmentOrShape);
       }
 
