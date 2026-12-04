@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Collaborative Paint & Whiteboard</title>
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -33,7 +33,7 @@
     </header>
 
     <!-- Top Dropdown Banner Toolbar Container -->
-    <div id="dropdown-banner" class="dropdown-banner open">
+    <div id="dropdown-banner" class="dropdown-banner">
       <div class="toolbar">
         
         <!-- Drawing Tools -->
@@ -149,10 +149,10 @@
 
       // Toggle Dropdown Banner Menu
       menuToggleBtn.addEventListener("click", () => {
-        dropdownBanner.classList.toggle("open");
+        dropdownBanner.classList.toggle("collapsed");
       });
 
-      // High-DPI Canvas Resizing
+      // High-DPI Canvas Resizing matching window dimensions exactly
       function resizeCanvas() {
         const dpr = window.devicePixelRatio || 1;
         const width = window.innerWidth;
@@ -165,7 +165,7 @@
         redrawBoard();
       }
 
-      // FIXED: Precise mouse positioning relative to bounding rect (fixes offset/inaccuracy)
+      // Precise mouse positioning relative to canvas bounding rect
       function getPoint(event) {
         const rect = canvas.getBoundingClientRect();
         return {
@@ -238,8 +238,8 @@
 
       // Render Segment or Shape
       function drawSegmentOrShape(segment) {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
 
         ctx.save();
         ctx.lineWidth = segment.width;
@@ -287,7 +287,7 @@
       }
 
       function redrawBoard() {
-        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         history.forEach(drawSegmentOrShape);
       }
 
