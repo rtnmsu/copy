@@ -25,19 +25,6 @@ body {
   background-size: 24px 24px;
 }
 
-/* DRAWING CANVAS - Full edge-to-edge coverage */
-#drawing-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  display: block;
-  z-index: 0;
-  cursor: crosshair;
-  touch-action: none;
-}
-
 /* HEADER */
 .header {
   position: fixed;
@@ -175,6 +162,42 @@ body {
   border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 20px;
   box-shadow: 0 20px 35px rgba(15, 23, 42, 0.15);
+}
+
+/* VISUAL DIVIDER LINE BELOW TOOLBAR */
+.canvas-divider-line {
+  position: fixed;
+  top: 155px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #cbd5e1;
+  z-index: 15;
+}
+
+/* SMALLER CANVAS CONTAINER - Centered & Boxed */
+.canvas-wrapper {
+  position: absolute;
+  top: 175px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85vw;
+  max-width: 1000px;
+  height: calc(100vh - 200px);
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  z-index: 10;
+}
+
+#drawing-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
 }
 
 /* DRAWING TOOLS */
