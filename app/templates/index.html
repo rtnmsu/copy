@@ -94,7 +94,7 @@
       </div>
     </div>
 
-    <!-- Centered Smaller Canvas Container with Divider Line Above -->
+    <!-- Centered 9x12 inch Canvas Container with Divider Line Above -->
     <div class="canvas-wrapper">
       <div class="canvas-divider-line"></div>
       <canvas id="drawing-canvas"></canvas>
@@ -155,14 +155,17 @@
         dropdownBanner.classList.toggle("collapsed");
       });
 
-      // High-DPI Canvas Resizing for the smaller boxed canvas
-      function resizeCanvas() {
+      // Initialize High-DPI 9x12 Inch Canvas Dimensions (96 DPI -> 864 x 1152 pixels)
+      function initCanvasSize() {
         const dpr = window.devicePixelRatio || 1;
-        const displayWidth = canvas.clientWidth;
-        const displayHeight = canvas.clientHeight;
+        const cssWidth = 864;   // 9 inches * 96 DPI
+        const cssHeight = 1152; // 12 inches * 96 DPI
 
-        canvas.width = displayWidth * dpr;
-        canvas.height = displayHeight * dpr;
+        canvas.style.width = cssWidth + "px";
+        canvas.style.height = cssHeight + "px";
+
+        canvas.width = cssWidth * dpr;
+        canvas.height = cssHeight * dpr;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         redrawBoard();
@@ -492,8 +495,7 @@
         }, 3000);
       }
 
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
+      initCanvasSize();
     </script>
   </body>
 </html>
